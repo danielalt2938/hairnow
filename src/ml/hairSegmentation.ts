@@ -1,37 +1,19 @@
-import * as tf from '@tensorflow/tfjs';
-import { loadModelFromAssets, loadModelFromURL, warmupModel, cleanupTensors } from './tfInit';
-
 /**
- * Hair Segmentation Model
- * Loads and runs a BiSeNet-style face parsing model to segment hair regions
+ * Hair Segmentation
+ * Uses a simple color-based approach to detect hair regions
+ * TODO: Replace with ML model for better accuracy
  */
 
 export class HairSegmentationModel {
-  private model: tf.GraphModel | null = null;
-  private readonly inputSize = 512; // Model input size
-  private readonly hairClassIndex = 17; // Typical hair class in face parsing models
+  private isReady = false;
 
   /**
-   * Load the hair segmentation model
-   * @param modelPath - Path to model.json or URL
+   * Initialize the hair segmentation
    */
-  async load(modelPath: string): Promise<boolean> {
+  async load(): Promise<boolean> {
     try {
-      // Try loading from assets first, fallback to URL
-      if (modelPath.startsWith('http')) {
-        this.model = await loadModelFromURL(modelPath);
-      } else {
-        this.model = await loadModelFromAssets(modelPath);
-      }
-
-      if (!this.model) {
-        throw new Error('Model loading failed');
-      }
-
-      // Warm up the model
-      await warmupModel(this.model, [1, this.inputSize, this.inputSize, 3]);
-
-      console.log('[HairSeg] Model loaded and warmed up');
+      console.log('[HairSeg] Using color-based hair detection');
+      this.isReady = true;
       return true;
     } catch (error) {
       console.error('[HairSeg] Load error:', error);
@@ -40,57 +22,93 @@ export class HairSegmentationModel {
   }
 
   /**
-   * Run inference on a video frame
-   * @param videoTexture - GL texture from camera
-   * @returns Float tensor [H, W] with hair probabilities (0-1)
+   * Segment hair from canvas using color-based approach
+   * Detects darker regions in upper portion of frame as hair
+   *
+   * @param canvas - Canvas element with video frame
+   * @returns ImageData with hair mask (grayscale, 0-255)
    */
-  async segment(imageTensor: tf.Tensor3D): Promise<tf.Tensor2D | null> {
-    if (!this.model) {
+  segment(canvas: HTMLCanvasElement): ImageData | null {
+    if (!this.isReady) {
       console.warn('[HairSeg] Model not loaded');
       return null;
     }
 
     try {
-      // Preprocess: resize to model input size and normalize
-      const preprocessed = tf.tidy(() => {
-        // Resize to model input size
-        const resized = tf.image.resizeBilinear(imageTensor, [this.inputSize, this.inputSize]);
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      if (!ctx) return null;
 
-        // Normalize to [0, 1] if needed (assuming input is 0-255)
-        const normalized = tf.div(resized, 255.0);
+      const width = canvas.width;
+      const height = canvas.height;
 
-        // Add batch dimension [1, H, W, 3]
-        return tf.expandDims(normalized, 0);
-      });
+      // Get image data
+      const imageData = ctx.getImageData(0, 0, width, height);
+      const pixels = imageData.data;
 
-      // Run inference
-      const output = this.model.predict(preprocessed) as tf.Tensor;
+      // Create mask
+      const maskData = new Uint8ClampedArray(width * height * 4);
 
-      // Extract hair mask
-      // Output shape is typically [1, H, W, num_classes]
-      const hairMask = tf.tidy(() => {
-        // Get hair class probabilities
-        const hairProbs = tf.slice(output, [0, 0, 0, this.hairClassIndex], [1, -1, -1, 1]);
+      // Simple hair detection algorithm:
+      // 1. Focus on upper 70% of frame (where hair typically is)
+      // 2. Detect darker pixels (hair is usually darker than skin)
+      // 3. Use distance from top to weight the mask
 
-        // Remove batch and channel dims [H, W]
-        const squeezed = tf.squeeze(hairProbs);
+      for (let y = 0; y < height; y++) {
+        for (let x = 0; x < width; x++) {
+          const idx = (y * width + x) * 4;
 
-        // Resize back to original size
-        const [origH, origW] = imageTensor.shape.slice(0, 2);
-        const resized = tf.image.resizeBilinear(
-          tf.expandDims(tf.expandDims(squeezed, 0), -1),
-          [origH, origW]
-        );
+          const r = pixels[idx];
+          const g = pixels[idx + 1];
+          const b = pixels[idx + 2];
 
-        return tf.squeeze(resized) as tf.Tensor2D;
-      });
+          // Calculate brightness (luminance)
+          const brightness = 0.299 * r + 0.587 * g + 0.114 * b;
 
-      // Cleanup
-      cleanupTensors(preprocessed, output);
+          // Hair detection heuristic
+          let hairProbability = 0;
 
-      return hairMask;
+          // Focus on upper portion of frame
+          const topWeight = Math.max(0, 1 - (y / height) / 0.7);
+
+          // Darker pixels are more likely to be hair
+          if (brightness < 120) {
+            const darknessFactor = 1 - (brightness / 120);
+            hairProbability = darknessFactor * topWeight;
+
+            // Boost for very dark pixels (likely hair)
+            if (brightness < 60) {
+              hairProbability = Math.min(1, hairProbability * 1.5);
+            }
+          }
+
+          // Apply some spatial filtering (simple edge detection boost)
+          // Hair often has texture/edges
+          if (x > 0 && x < width - 1 && y > 0 && y < height - 1) {
+            const leftIdx = (y * width + (x - 1)) * 4;
+            const rightIdx = (y * width + (x + 1)) * 4;
+
+            const leftBrightness = 0.299 * pixels[leftIdx] + 0.587 * pixels[leftIdx + 1] + 0.114 * pixels[leftIdx + 2];
+            const rightBrightness = 0.299 * pixels[rightIdx] + 0.587 * pixels[rightIdx + 1] + 0.114 * pixels[rightIdx + 2];
+
+            const edgeStrength = Math.abs(leftBrightness - rightBrightness);
+            if (edgeStrength > 20) {
+              hairProbability = Math.min(1, hairProbability * 1.2);
+            }
+          }
+
+          // Convert to 0-255 range
+          const maskValue = Math.floor(hairProbability * 255);
+
+          maskData[idx] = maskValue;
+          maskData[idx + 1] = maskValue;
+          maskData[idx + 2] = maskValue;
+          maskData[idx + 3] = 255;
+        }
+      }
+
+      return new ImageData(maskData, width, height);
     } catch (error) {
-      console.error('[HairSeg] Inference error:', error);
+      console.error('[HairSeg] Segmentation error:', error);
       return null;
     }
   }
@@ -99,17 +117,14 @@ export class HairSegmentationModel {
    * Check if model is loaded
    */
   isLoaded(): boolean {
-    return this.model !== null;
+    return this.isReady;
   }
 
   /**
    * Dispose of the model
    */
   dispose() {
-    if (this.model) {
-      this.model.dispose();
-      this.model = null;
-    }
+    this.isReady = false;
   }
 }
 
