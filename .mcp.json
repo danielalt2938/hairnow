@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "framer": {
+      "transport": "sse",
+      "url": "https://mcp.unframer.co/sse?id=8e9c48a6b886ed0ee5cbb6c41e17c2785524dd79c25a6e6e5adec589d884cc01&secret=x406RFaXSOOA5XCacLkVgEA0sIP2tqcE"
+    }
+  }
+}

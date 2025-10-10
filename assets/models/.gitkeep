@@ -1,0 +1,15 @@
+# Place TensorFlow.js model files here
+
+## Required Models
+
+### 1. Hair Segmentation Model
+Place in: `assets/models/hair_segmentation/`
+- model.json
+- group1-shard1of1.bin (or similar weight files)
+
+### 2. Face Landmarks Model
+Place in: `assets/models/face_landmarks/`
+- model.json
+- group1-shard1of1.bin (or similar weight files)
+
+See README.md for download instructions.
