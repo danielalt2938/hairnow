@@ -49,6 +49,7 @@ export class FaceLandmarksModel {
           runtime: 'mediapipe',
           solutionPath: 'https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh',
           maxFaces: 1,
+          refineLandmarks: false,
         }
       );
 

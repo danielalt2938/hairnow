@@ -17,14 +17,27 @@
         "simulator": true
       }
     },
+    "testflight": {
+      "distribution": "store",
+      "ios": {
+        "resourceClass": "m-medium",
+        "buildConfiguration": "Release"
+      },
+      "autoIncrement": true,
+      "env": {
+        "NODE_ENV": "production"
+      }
+    },
     "production": {
       "autoIncrement": true,
+      "distribution": "store",
       "env": {
         "NODE_ENV": "production"
       }
     }
   },
   "submit": {
+    "testflight": {},
     "production": {}
   }
 }

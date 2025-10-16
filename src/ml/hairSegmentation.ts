@@ -1,18 +1,41 @@
 /**
  * Hair Segmentation
- * Uses a simple color-based approach to detect hair regions
- * TODO: Replace with ML model for better accuracy
+ * Uses MediaPipe-enhanced color-based approach to detect hair regions
+ * Now integrated with face landmarks for better accuracy
  */
+
+import { getFaceLandmarksModel, Landmark } from './faceLandmarks';
+
+// Type definition for ImageData (web API)
+declare const ImageData: any;
 
 export class HairSegmentationModel {
   private isReady = false;
+  private faceLandmarksModel = getFaceLandmarksModel();
+  private useMediaPipe = true;
 
   /**
    * Initialize the hair segmentation
    */
   async load(): Promise<boolean> {
     try {
-      console.log('[HairSeg] Using color-based hair detection');
+      console.log('[HairSeg] Loading hair segmentation with MediaPipe support...');
+
+      // Try to load MediaPipe for enhanced detection
+      try {
+        const loaded = await this.faceLandmarksModel.load();
+        if (loaded) {
+          console.log('[HairSeg] MediaPipe face landmarks loaded successfully');
+          this.useMediaPipe = true;
+        } else {
+          console.log('[HairSeg] MediaPipe not available, using color-based detection only');
+          this.useMediaPipe = false;
+        }
+      } catch (error) {
+        console.log('[HairSeg] MediaPipe load failed, falling back to color-based detection:', error);
+        this.useMediaPipe = false;
+      }
+
       this.isReady = true;
       return true;
     } catch (error) {
@@ -22,13 +45,14 @@ export class HairSegmentationModel {
   }
 
   /**
-   * Segment hair from canvas using color-based approach
-   * Detects darker regions in upper portion of frame as hair
+   * Segment hair from canvas using MediaPipe-enhanced approach
+   * Detects face landmarks first, then applies color-based hair detection
+   * with better region focusing
    *
    * @param canvas - Canvas element with video frame
    * @returns ImageData with hair mask (grayscale, 0-255)
    */
-  segment(canvas: HTMLCanvasElement): ImageData | null {
+  async segment(canvas: HTMLCanvasElement): Promise<ImageData | null> {
     if (!this.isReady) {
       console.warn('[HairSeg] Model not loaded');
       return null;
@@ -45,14 +69,34 @@ export class HairSegmentationModel {
       const imageData = ctx.getImageData(0, 0, width, height);
       const pixels = imageData.data;
 
+      // Try to detect face landmarks if MediaPipe is available
+      let landmarks: Landmark[] | null = null;
+      if (this.useMediaPipe && this.faceLandmarksModel.isLoaded()) {
+        try {
+          landmarks = await this.faceLandmarksModel.detect(canvas);
+        } catch (error) {
+          console.log('[HairSeg] Face detection failed, using fallback:', error);
+        }
+      }
+
       // Create mask
       const maskData = new Uint8ClampedArray(width * height * 4);
 
-      // Simple hair detection algorithm:
-      // 1. Focus on upper 70% of frame (where hair typically is)
-      // 2. Detect darker pixels (hair is usually darker than skin)
-      // 3. Use distance from top to weight the mask
+      // Calculate hair region bounds from face landmarks
+      let hairRegion = { top: 0, bottom: height * 0.7 };
+      if (landmarks && landmarks.length > 0) {
+        // Find the forehead (top of face) and chin (bottom of face)
+        const foreheadY = Math.min(...landmarks.slice(0, 100).map(l => l.y));
+        const chinY = Math.max(...landmarks.slice(100, 200).map(l => l.y));
 
+        // Hair is typically above forehead
+        hairRegion = {
+          top: 0,
+          bottom: foreheadY + (chinY - foreheadY) * 0.3 // Include some forehead area
+        };
+      }
+
+      // Hair detection algorithm with MediaPipe enhancement
       for (let y = 0; y < height; y++) {
         for (let x = 0; x < width; x++) {
           const idx = (y * width + x) * 4;
@@ -67,13 +111,18 @@ export class HairSegmentationModel {
           // Hair detection heuristic
           let hairProbability = 0;
 
-          // Focus on upper portion of frame
-          const topWeight = Math.max(0, 1 - (y / height) / 0.7);
+          // Focus on hair region (either detected or upper portion)
+          let regionWeight = 1.0;
+          if (y < hairRegion.bottom) {
+            regionWeight = Math.max(0, 1 - (y / hairRegion.bottom));
+          } else {
+            regionWeight = 0;
+          }
 
           // Darker pixels are more likely to be hair
-          if (brightness < 120) {
+          if (brightness < 120 && regionWeight > 0) {
             const darknessFactor = 1 - (brightness / 120);
-            hairProbability = darknessFactor * topWeight;
+            hairProbability = darknessFactor * regionWeight;
 
             // Boost for very dark pixels (likely hair)
             if (brightness < 60) {

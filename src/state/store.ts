@@ -12,14 +12,28 @@ export interface HairColor extends ColorState {
 }
 
 export const COLOR_PRESETS: HairColor[] = [
+  // Natural tones
   { name: 'Platinum Blonde', h: 60, s: 15, l: 90, rgb: 'rgb(240, 237, 215)' },
   { name: 'Golden Blonde', h: 45, s: 70, l: 65, rgb: 'rgb(218, 179, 92)' },
+  { name: 'Honey Blonde', h: 40, s: 60, l: 60, rgb: 'rgb(204, 163, 92)' },
   { name: 'Auburn', h: 20, s: 65, l: 45, rgb: 'rgb(165, 82, 42)' },
   { name: 'Chestnut', h: 25, s: 50, l: 35, rgb: 'rgb(107, 68, 35)' },
+  { name: 'Dark Chocolate', h: 25, s: 40, l: 25, rgb: 'rgb(77, 52, 31)' },
+
+  // Vibrant fashion colors
   { name: 'Burgundy', h: 350, s: 60, l: 30, rgb: 'rgb(122, 31, 47)' },
   { name: 'Rose Gold', h: 15, s: 55, l: 70, rgb: 'rgb(204, 143, 122)' },
+  { name: 'Copper Red', h: 10, s: 75, l: 50, rgb: 'rgb(191, 89, 44)' },
+  { name: 'Cherry Red', h: 0, s: 80, l: 45, rgb: 'rgb(184, 23, 23)' },
+
+  // Pastel fantasy colors
+  { name: 'Lavender', h: 270, s: 45, l: 70, rgb: 'rgb(179, 153, 204)' },
   { name: 'Violet', h: 280, s: 50, l: 45, rgb: 'rgb(128, 57, 128)' },
+  { name: 'Pink Blush', h: 340, s: 60, l: 75, rgb: 'rgb(219, 153, 179)' },
+  { name: 'Mint Green', h: 150, s: 40, l: 70, rgb: 'rgb(153, 204, 179)' },
   { name: 'Teal', h: 180, s: 60, l: 40, rgb: 'rgb(41, 102, 102)' },
+  { name: 'Ocean Blue', h: 200, s: 55, l: 50, rgb: 'rgb(92, 133, 163)' },
+  { name: 'Silver Gray', h: 210, s: 10, l: 70, rgb: 'rgb(168, 179, 184)' },
 ];
 
 export interface HairStyle {
@@ -136,16 +150,16 @@ export const useAppStore = create<AppState>((set) => ({
   setCameraEnabled: (enabled) => set({ cameraEnabled: enabled }),
 
   // Color settings
-  currentColor: COLOR_PRESETS[1], // Golden Blonde
+  currentColor: COLOR_PRESETS[7], // Rose Gold - nice starting color
   setCurrentColor: (color) => set({ currentColor: color }),
   setColorFromPreset: (preset) =>
     set({ currentColor: { h: preset.h, s: preset.s, l: preset.l } }),
 
-  // Ombre
+  // Ombre - Use nice default pairing
   ombreEnabled: false,
   setOmbreEnabled: (enabled) => set({ ombreEnabled: enabled }),
-  ombreRootColor: COLOR_PRESETS[3], // Chestnut
-  ombreTipColor: COLOR_PRESETS[1], // Golden Blonde
+  ombreRootColor: COLOR_PRESETS[5], // Dark Chocolate (root)
+  ombreTipColor: COLOR_PRESETS[1], // Golden Blonde (tips)
   setOmbreRootColor: (color) => set({ ombreRootColor: color }),
   setOmbreTipColor: (color) => set({ ombreTipColor: color }),
 

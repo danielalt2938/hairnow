@@ -9,6 +9,9 @@
     "web": "expo start --web",
     "prebuild": "expo prebuild",
     "prebuild:clean": "expo prebuild --clean",
+    "testflight": "eas build --profile testflight --platform ios",
+    "testflight:submit": "eas submit --profile testflight --platform ios",
+    "testflight:all": "npm run testflight && npm run testflight:submit",
     "lint": "eslint . --ext .ts,.tsx",
     "format": "prettier --write \"src/**/*.{ts,tsx,json}\"",
     "type-check": "tsc --noEmit",
@@ -51,6 +54,7 @@
     "eslint-plugin-react": "^7.33.2",
     "eslint-plugin-react-hooks": "^4.6.0",
     "prettier": "^3.2.5",
+    "sharp": "^0.34.4",
     "typescript": "^5.3.3"
   },
   "private": true
