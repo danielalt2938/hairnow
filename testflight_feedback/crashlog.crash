@@ -1,0 +1,268 @@
+Incident Identifier: 5F28E83B-511B-4E96-BEBA-B6DFF3D93C01
+Distributor ID:      com.apple.TestFlight
+Hardware Model:      iPhone14,7
+Process:             HairNow [2267]
+Path:                /private/var/containers/Bundle/Application/7D1C319D-2595-4C4D-A3AF-1E5739D50288/HairNow.app/HairNow
+Identifier:          com.hairnow.app
+Version:             1.0.0 (5)
+AppStoreTools:       17A323
+AppVariant:          1:iPhone14,7:18
+Beta:                YES
+Code Type:           ARM-64 (Native)
+Role:                Foreground
+Parent Process:      launchd [1]
+Coalition:           com.hairnow.app [1205]
+
+Date/Time:           2025-10-16 18:04:30.1282 -0500
+Launch Time:         2025-10-16 18:04:29.9288 -0500
+OS Version:          iPhone OS 18.5 (22F76)
+Release Type:        User
+Baseband Version:    3.60.02
+Report Version:      104
+
+Exception Type:  EXC_CRASH (SIGABRT)
+Exception Codes: 0x0000000000000000, 0x0000000000000000
+Termination Reason: SIGNAL 6 Abort trap: 6
+Terminating Process: HairNow [2267]
+
+Triggered by Thread:  4
+
+Last Exception Backtrace:
+0   CoreFoundation                	0x18e98f21c __exceptionPreprocess + 164 (NSException.m:249)
+1   libobjc.A.dylib               	0x18be29abc objc_exception_throw + 88 (objc-exception.mm:356)
+2   HairNow                       	0x103190958 RCTFatal + 568 (RCTAssert.m:147)
+3   HairNow                       	0x1031fe05c -[RCTExceptionsManager reportFatal:stack:exceptionId:extraDataAsJSON:] + 488 (RCTExceptionsManager.mm:82)
+4   HairNow                       	0x1031fe884 -[RCTExceptionsManager reportException:] + 1316 (RCTExceptionsManager.mm:154)
+5   CoreFoundation                	0x18e8a4a94 __invoking___ + 148 (:-1)
+6   CoreFoundation                	0x18e8a410c -[NSInvocation invoke] + 424 (NSForwarding.m:3411)
+7   CoreFoundation                	0x18e916b2c -[NSInvocation invokeWithTarget:] + 64 (NSForwarding.m:3508)
+8   HairNow                       	0x1031c22d8 -[RCTModuleMethod invokeWithBridge:module:arguments:] + 380 (RCTModuleMethod.mm:584)
+9   HairNow                       	0x1031c4448 facebook::react::invokeInner(RCTBridge*, RCTModuleData*, unsigned int, folly::dynamic const&, int, (anonymous namespace)::SchedulingContext) + 452 (RCTNativeModule.mm:196)
+10  HairNow                       	0x1031c409c facebook::react::RCTNativeModule::invoke(unsigned int, folly::dynamic&&, int)::$_0::operator()() const + 72 (RCTNativeModule.mm:113)
+11  HairNow                       	0x1031c409c invocation function for block in facebook::react::RCTNativeModule::invoke(unsigned int, folly::dynamic&&, int) + 116 (RCTNativeModule.mm:104)
+12  libdispatch.dylib             	0x196800aac _dispatch_call_block_and_release + 32 (init.c:1575)
+13  libdispatch.dylib             	0x19681a584 _dispatch_client_callout + 16 (client_callout.mm:85)
+14  libdispatch.dylib             	0x1968092d0 _dispatch_lane_serial_drain + 740 (queue.c:3939)
+15  libdispatch.dylib             	0x196809dac _dispatch_lane_invoke + 388 (queue.c:4030)
+16  libdispatch.dylib             	0x1968141dc _dispatch_root_queue_drain_deferred_wlh + 292 (queue.c:7198)
+17  libdispatch.dylib             	0x196813a60 _dispatch_workloop_worker_thread + 540 (queue.c:6792)
+18  libsystem_pthread.dylib       	0x218f94a0c _pthread_wqthread + 292 (pthread.c:2696)
+19  libsystem_pthread.dylib       	0x218f94aac start_wqthread + 8 (:-1)
+
+Thread 0 name:
+Thread 0:
+0   libsystem_kernel.dylib        	0x00000001dfa98e8c madvise + 8
+1   libsystem_malloc.dylib        	0x000000019f09f688 <deduplicated_symbol> + 16 (:-1)
+2   libsystem_malloc.dylib        	0x000000019f096c34 xzm_segment_group_free_chunk + 540 (xzone_segment.c:2971)
+3   hermes                        	0x0000000103b05328 std::__1::default_delete<hermes::BacktrackingBumpPtrAllocator::Slab>::operator()[abi:v160006](hermes::BacktrackingBumpPtrAllocator::Slab*) const + 4 (unique_ptr.h:65)
+4   hermes                        	0x0000000103b05328 std::__1::unique_ptr<hermes::BacktrackingBumpPtrAllocator::Slab, std::__1::default_delete<hermes::BacktrackingBumpPtrAllocator::Slab>>::reset[abi:v160006](hermes::BacktrackingBumpPtrAllocator::Slab*) + 16 (unique_ptr.h:297)
+5   hermes                        	0x0000000103b05328 std::__1::unique_ptr<hermes::BacktrackingBumpPtrAllocator::Slab, std::__1::default_delete<hermes::BacktrackingBumpPtrAllocator::Slab>>::~unique_ptr[abi:v160006]() + 16 (unique_ptr.h:263)
+6   hermes                        	0x0000000103b05328 std::__1::unique_ptr<hermes::BacktrackingBumpPtrAllocator::Slab, std::__1::default_delete<hermes::BacktrackingBumpPtrAllocator::Slab>>::~unique_ptr[abi:v160006]() + 16 (unique_ptr.h:263)
+7   hermes                        	0x0000000103b05328 std::__1::allocator<std::__1::unique_ptr<hermes::BacktrackingBumpPtrAllocator::Slab, std::__1::default_delete<hermes::BacktrackingBumpPtrAllocator::Slab>>>::destroy[abi:v160006](std::__1::unique_pt... + 16 (allocator.h:173)
+8   hermes                        	0x0000000103b05328 void std::__1::allocator_traits<std::__1::allocator<std::__1::unique_ptr<hermes::BacktrackingBumpPtrAllocator::Slab, std::__1::default_delete<hermes::BacktrackingBumpPtrAllocator::Slab>>>>::destroy... + 16 (allocator_traits.h:315)
+9   hermes                        	0x0000000103b05328 std::__1::vector<std::__1::unique_ptr<hermes::BacktrackingBumpPtrAllocator::Slab, std::__1::default_delete<hermes::BacktrackingBumpPtrAllocator::Slab>>, std::__1::allocator<std::__1::unique_ptr<her... + 24 (vector:836)
+10  hermes                        	0x0000000103b05328 std::__1::vector<std::__1::unique_ptr<hermes::BacktrackingBumpPtrAllocator::Slab, std::__1::default_delete<hermes::BacktrackingBumpPtrAllocator::Slab>>, std::__1::allocator<std::__1::unique_ptr<her... + 48 (vector:830)
+11  hermes                        	0x0000000103b052d8 std::__1::vector<std::__1::unique_ptr<hermes::BacktrackingBumpPtrAllocator::Slab, std::__1::default_delete<hermes::BacktrackingBumpPtrAllocator::Slab>>, std::__1::allocator<std::__1::unique_ptr<her... + 32 (vector:446)
+12  hermes                        	0x0000000103b05234 std::__1::vector<std::__1::unique_ptr<hermes::BacktrackingBumpPtrAllocator::Slab, std::__1::default_delete<hermes::BacktrackingBumpPtrAllocator::Slab>>, std::__1::allocator<std::__1::unique_ptr<her... + 12 (vector:456)
+13  hermes                        	0x0000000103b05234 std::__1::vector<std::__1::unique_ptr<hermes::BacktrackingBumpPtrAllocator::Slab, std::__1::default_delete<hermes::BacktrackingBumpPtrAllocator::Slab>>, std::__1::allocator<std::__1::unique_ptr<her... + 12 (vector:456)
+14  hermes                        	0x0000000103b05234 hermes::BacktrackingBumpPtrAllocator::~BacktrackingBumpPtrAllocator() + 72 (Allocator.h:94)
+15  hermes                        	0x0000000103ac420c hermes::BacktrackingBumpPtrAllocator::~BacktrackingBumpPtrAllocator() + 4 (Allocator.h:91)
+16  hermes                        	0x0000000103ac420c hermes::Context::~Context() + 192 (Context.h:155)
+17  hermes                        	0x0000000103ac2ea8 std::__1::__shared_count::__release_shared[abi:v160006]() + 40 (shared_ptr.h:157)
+18  hermes                        	0x0000000103ac2ea8 std::__1::__shared_weak_count::__release_shared[abi:v160006]() + 40 (shared_ptr.h:198)
+19  hermes                        	0x0000000103ac2ea8 std::__1::shared_ptr<hermes::Context>::~shared_ptr[abi:v160006]() + 40 (shared_ptr.h:745)
+20  hermes                        	0x0000000103ac2ea8 std::__1::shared_ptr<hermes::Context>::~shared_ptr[abi:v160006]() + 40 (shared_ptr.h:743)
+21  hermes                        	0x0000000103ac2ea8 hermes::hbc::BCProviderFromSrc::createBCProviderFromSrcImpl(std::__1::unique_ptr<hermes::Buffer, std::__1::default_delete<hermes::Buffer>>, llvh::StringRef, std::__1::unique_ptr<hermes::SourceMap, ... + 2384 (BytecodeProviderFromSrc.cpp:259)
+22  hermes                        	0x0000000103ac2524 hermes::hbc::BCProviderFromSrc::createBCProviderFromSrc(std::__1::unique_ptr<hermes::Buffer, std::__1::default_delete<hermes::Buffer>>, llvh::StringRef, std::__1::unique_ptr<hermes::SourceMap, std:... + 56 (BytecodeProviderFromSrc.cpp:106)
+23  hermes                        	0x0000000103a87524 hermes::vm::evalInEnvironment(hermes::vm::Runtime&, llvh::StringRef, hermes::vm::Handle<hermes::vm::Environment>, hermes::ScopeChain const&, hermes::vm::Handle<hermes::vm::HermesValue>, bool, bool) + 492 (eval.cpp:74)
+24  hermes                        	0x0000000103a87880 hermes::vm::directEval(hermes::vm::Runtime&, hermes::vm::Handle<hermes::vm::StringPrimitive>, hermes::ScopeChain const&, bool, bool) + 288 (eval.cpp:119)
+25  hermes                        	0x00000001039fcfe4 hermes::vm::Interpreter::caseDirectEval(hermes::vm::Runtime&, hermes::vm::PinnedHermesValue*, hermes::inst::Inst const*) + 540 (Interpreter-slowpaths.cpp:85)
+26  hermes                        	0x00000001039fbc2c hermes::vm::CallResult<hermes::vm::HermesValue, (hermes::vm::detail::CallResultSpecialize)2> hermes::vm::Interpreter::interpretFunction<false, false>(hermes::vm::Runtime&, hermes::vm::InterpreterSt... + 29564 (Interpreter.cpp:3445)
+27  hermes                        	0x00000001039f4888 hermes::vm::Runtime::interpretFunctionImpl(hermes::vm::CodeBlock*) + 52 (Interpreter.cpp:825)
+28  hermes                        	0x00000001039e77cc hermes::vm::JSFunction::_callImpl(hermes::vm::Handle<hermes::vm::Callable>, hermes::vm::Runtime&) + 40 (Callable.cpp:1128)
+29  hermes                        	0x00000001039d1158 hermes::vm::Callable::call(hermes::vm::Handle<hermes::vm::Callable>, hermes::vm::Runtime&) + 44 (Callable.h:253)
+30  hermes                        	0x00000001039d1158 facebook::hermes::HermesRuntimeImpl::call(facebook::jsi::Function const&, facebook::jsi::Value const&, facebook::jsi::Value const*, unsigned long) + 284 (hermes.cpp:2237)
+31  HairNow                       	0x000000010318bacc facebook::jsi::RuntimeDecorator<facebook::jsi::Runtime, facebook::jsi::Runtime>::call(facebook::jsi::Function const&, facebook::jsi::Value const&, facebook::jsi::Value const*, unsigned long) + 36 (decorator.h:347)
+32  HairNow                       	0x000000010318bacc facebook::jsi::WithRuntimeDecorator<worklets::AroundLock, facebook::jsi::Runtime, facebook::jsi::Runtime>::call(facebook::jsi::Function const&, facebook::jsi::Value const&, facebook::jsi::Value con... + 96 (decorator.h:820)
+33  HairNow                       	0x0000000103180a98 facebook::jsi::Function::call(facebook::jsi::Runtime&, facebook::jsi::Value const*, unsigned long) const + 44 (jsi-inl.h:264)
+34  HairNow                       	0x0000000103180a98 facebook::jsi::Function::call(facebook::jsi::Runtime&, std::initializer_list<facebook::jsi::Value>) const + 44 (jsi-inl.h:269)
+35  HairNow                       	0x0000000103180a98 facebook::jsi::Value facebook::jsi::Function::call<facebook::jsi::Value&, facebook::jsi::String>(facebook::jsi::Runtime&, facebook::jsi::Value&, facebook::jsi::String&&) const + 148 (jsi-inl.h:277)
+36  HairNow                       	0x0000000103180968 worklets::ShareableWorklet::toJSValue(facebook::jsi::Runtime&) + 100 (Shareables.cpp:266)
+37  HairNow                       	0x00000001031804ac worklets::ShareableObject::toJSValue(facebook::jsi::Runtime&) + 184 (Shareables.cpp:239)
+38  HairNow                       	0x0000000103180924 worklets::ShareableWorklet::toJSValue(facebook::jsi::Runtime&) + 32 (Shareables.cpp:265)
+39  HairNow                       	0x00000001031658cc facebook::jsi::Value worklets::WorkletRuntime::runGuarded<>(std::__1::shared_ptr<worklets::ShareableWorklet> const&) const + 24 (WorkletRuntime.h:41)
+40  HairNow                       	0x00000001031658cc reanimated::NativeReanimatedModule::scheduleOnUI(facebook::jsi::Runtime&, facebook::jsi::Value const&)::$_0::operator()() const + 28 (NativeReanimatedModule.cpp:228)
+41  HairNow                       	0x00000001031658cc decltype(std::declval<reanimated::NativeReanimatedModule::scheduleOnUI(facebook::jsi::Runtime&, facebook::jsi::Value const&)::$_0&>()()) std::__1::__invoke[abi:ne180100]<reanimated::NativeReanimate... + 28 (invoke.h:344)
+42  HairNow                       	0x00000001031658cc void std::__1::__invoke_void_return_wrapper<void, true>::__call[abi:ne180100]<reanimated::NativeReanimatedModule::scheduleOnUI(facebook::jsi::Runtime&, facebook::jsi::Value const&)::$_0&>(reanimate... + 28 (invoke.h:419)
+43  HairNow                       	0x00000001031658cc std::__1::__function::__alloc_func<reanimated::NativeReanimatedModule::scheduleOnUI(facebook::jsi::Runtime&, facebook::jsi::Value const&)::$_0, std::__1::allocator<reanimated::NativeReanimatedModul... + 28 (function.h:169)
+44  HairNow                       	0x00000001031658cc std::__1::__function::__func<reanimated::NativeReanimatedModule::scheduleOnUI(facebook::jsi::Runtime&, facebook::jsi::Value const&)::$_0, std::__1::allocator<reanimated::NativeReanimatedModule::sch... + 48 (function.h:311)
+45  HairNow                       	0x000000010318893c std::__1::__function::__value_func<void ()>::operator()[abi:ne180100]() const + 20 (function.h:428)
+46  HairNow                       	0x000000010318893c std::__1::function<void ()>::operator()() const + 20 (function.h:981)
+47  HairNow                       	0x000000010318893c worklets::UIScheduler::triggerUI() + 88 (UIScheduler.cpp:16)
+48  libdispatch.dylib             	0x0000000196800aac _dispatch_call_block_and_release + 32 (init.c:1575)
+49  libdispatch.dylib             	0x000000019681a584 _dispatch_client_callout + 16 (client_callout.mm:85)
+50  libdispatch.dylib             	0x00000001968375a0 _dispatch_main_queue_drain.cold.5 + 812 (queue.c:8104)
+51  libdispatch.dylib             	0x000000019680fd30 _dispatch_main_queue_drain + 180 (queue.c:8085)
+52  libdispatch.dylib             	0x000000019680fc6c _dispatch_main_queue_callback_4CF + 44 (queue.c:8264)
+53  CoreFoundation                	0x000000018e8e1d90 __CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__ + 16 (CFRunLoop.c:1793)
+54  CoreFoundation                	0x000000018e8854f4 __CFRunLoopRun + 1980 (CFRunLoop.c:3163)
+55  CoreFoundation                	0x000000018e886c3c CFRunLoopRunSpecific + 572 (CFRunLoop.c:3434)
+56  GraphicsServices              	0x00000001dba65454 GSEventRunModal + 168 (GSEvent.c:2196)
+57  UIKitCore                     	0x0000000191299274 -[UIApplication _run] + 816 (UIApplication.m:3845)
+58  UIKitCore                     	0x0000000191264a28 UIApplicationMain + 336 (UIApplication.m:5540)
+59  HairNow                       	0x0000000102fe049c main + 80 (main.m:7)
+60  dyld                          	0x00000001b575bf08 start + 6040 (dyldMain.cpp:1450)
+
+Thread 1:
+0   libsystem_pthread.dylib       	0x0000000218f94aa4 start_wqthread + 0 (:-1)
+
+Thread 2:
+0   libsystem_pthread.dylib       	0x0000000218f94aa4 start_wqthread + 0 (:-1)
+
+Thread 3:
+0   libsystem_pthread.dylib       	0x0000000218f94aa4 start_wqthread + 0 (:-1)
+
+Thread 4 name:
+Thread 4 Crashed:
+0   libsystem_kernel.dylib        	0x00000001dfa9e1dc __pthread_kill + 8 (:-1)
+1   libsystem_pthread.dylib       	0x0000000218f9bc60 pthread_kill + 268 (pthread.c:1721)
+2   libsystem_c.dylib             	0x00000001968bc2d0 abort + 124 (abort.c:122)
+3   libc++abi.dylib               	0x0000000218ec55a0 abort_message + 132 (abort_message.cpp:78)
+4   libc++abi.dylib               	0x0000000218eb3f10 demangling_terminate_handler() + 344 (cxa_default_handlers.cpp:77)
+5   libobjc.A.dylib               	0x000000018be2bbf8 _objc_terminate() + 156 (objc-exception.mm:496)
+6   libc++abi.dylib               	0x0000000218ec48b4 std::__terminate(void (*)()) + 16 (cxa_handlers.cpp:59)
+7   libc++abi.dylib               	0x0000000218ec80d0 __cxa_rethrow + 188 (cxa_exception.cpp:658)
+8   libobjc.A.dylib               	0x000000018be29568 objc_exception_rethrow + 44 (objc-exception.mm:399)
+9   HairNow                       	0x00000001031c468c facebook::react::invokeInner(RCTBridge*, RCTModuleData*, unsigned int, folly::dynamic const&, int, (anonymous namespace)::SchedulingContext) + 1032 (RCTNativeModule.mm:232)
+10  HairNow                       	0x00000001031c409c facebook::react::RCTNativeModule::invoke(unsigned int, folly::dynamic&&, int)::$_0::operator()() const + 72 (RCTNativeModule.mm:113)
+11  HairNow                       	0x00000001031c409c invocation function for block in facebook::react::RCTNativeModule::invoke(unsigned int, folly::dynamic&&, int) + 116 (RCTNativeModule.mm:104)
+12  libdispatch.dylib             	0x0000000196800aac _dispatch_call_block_and_release + 32 (init.c:1575)
+13  libdispatch.dylib             	0x000000019681a584 _dispatch_client_callout + 16 (client_callout.mm:85)
+14  libdispatch.dylib             	0x00000001968092d0 _dispatch_lane_serial_drain + 740 (queue.c:3939)
+15  libdispatch.dylib             	0x0000000196809dac _dispatch_lane_invoke + 388 (queue.c:4030)
+16  libdispatch.dylib             	0x00000001968141dc _dispatch_root_queue_drain_deferred_wlh + 292 (queue.c:7198)
+17  libdispatch.dylib             	0x0000000196813a60 _dispatch_workloop_worker_thread + 540 (queue.c:6792)
+18  libsystem_pthread.dylib       	0x0000000218f94a0c _pthread_wqthread + 292 (pthread.c:2696)
+19  libsystem_pthread.dylib       	0x0000000218f94aac start_wqthread + 8 (:-1)
+
+Thread 5:
+0   libsystem_pthread.dylib       	0x0000000218f94aa4 start_wqthread + 0 (:-1)
+
+Thread 6:
+0   libsystem_pthread.dylib       	0x0000000218f94aa4 start_wqthread + 0 (:-1)
+
+Thread 7:
+0   libsystem_pthread.dylib       	0x0000000218f94aa4 start_wqthread + 0 (:-1)
+
+Thread 8:
+0   libsystem_pthread.dylib       	0x0000000218f94aa4 start_wqthread + 0 (:-1)
+
+Thread 9 name:
+Thread 9:
+0   libsystem_kernel.dylib        	0x00000001dfa93ce4 mach_msg2_trap + 8 (:-1)
+1   libsystem_kernel.dylib        	0x00000001dfa9739c mach_msg2_internal + 76 (mach_msg.c:201)
+2   libsystem_kernel.dylib        	0x00000001dfa972b8 mach_msg_overwrite + 428 (mach_msg.c:0)
+3   libsystem_kernel.dylib        	0x00000001dfa97100 mach_msg + 24 (mach_msg.c:323)
+4   CoreFoundation                	0x000000018e886900 __CFRunLoopServiceMachPort + 160 (CFRunLoop.c:2637)
+5   CoreFoundation                	0x000000018e8851f0 __CFRunLoopRun + 1208 (CFRunLoop.c:3021)
+6   CoreFoundation                	0x000000018e886c3c CFRunLoopRunSpecific + 572 (CFRunLoop.c:3434)
+7   Foundation                    	0x000000018d4fe79c -[NSRunLoop(NSRunLoop) runMode:beforeDate:] + 212 (NSRunLoop.m:375)
+8   Foundation                    	0x000000018d504020 -[NSRunLoop(NSRunLoop) runUntilDate:] + 64 (NSRunLoop.m:422)
+9   UIKitCore                     	0x000000019128356c -[UIEventFetcher threadMain] + 424 (UIEventFetcher.m:1351)
+10  Foundation                    	0x000000018d564804 __NSThread__start__ + 732 (NSThread.m:991)
+11  libsystem_pthread.dylib       	0x0000000218f97344 _pthread_start + 136 (pthread.c:931)
+12  libsystem_pthread.dylib       	0x0000000218f94ab8 thread_start + 8 (:-1)
+
+Thread 10:
+0   libsystem_pthread.dylib       	0x0000000218f94aa4 start_wqthread + 0 (:-1)
+
+Thread 11:
+0   libsystem_pthread.dylib       	0x0000000218f94aa4 start_wqthread + 0 (:-1)
+
+Thread 12:
+0   libsystem_pthread.dylib       	0x0000000218f94aa4 start_wqthread + 0 (:-1)
+
+Thread 13:
+0   libsystem_pthread.dylib       	0x0000000218f94aa4 start_wqthread + 0 (:-1)
+
+Thread 14:
+0   libsystem_pthread.dylib       	0x0000000218f94aa4 start_wqthread + 0 (:-1)
+
+Thread 15:
+0   libsystem_pthread.dylib       	0x0000000218f94aa4 start_wqthread + 0 (:-1)
+
+Thread 16 name:
+Thread 16:
+0   libsystem_kernel.dylib        	0x00000001dfa93ce4 mach_msg2_trap + 8 (:-1)
+1   libsystem_kernel.dylib        	0x00000001dfa9739c mach_msg2_internal + 76 (mach_msg.c:201)
+2   libsystem_kernel.dylib        	0x00000001dfa972b8 mach_msg_overwrite + 428 (mach_msg.c:0)
+3   libsystem_kernel.dylib        	0x00000001dfa97100 mach_msg + 24 (mach_msg.c:323)
+4   CoreFoundation                	0x000000018e886900 __CFRunLoopServiceMachPort + 160 (CFRunLoop.c:2637)
+5   CoreFoundation                	0x000000018e8851f0 __CFRunLoopRun + 1208 (CFRunLoop.c:3021)
+6   CoreFoundation                	0x000000018e886c3c CFRunLoopRunSpecific + 572 (CFRunLoop.c:3434)
+7   HairNow                       	0x00000001031a3c04 +[RCTCxxBridge runRunLoop] + 212 (RCTCxxBridge.mm:350)
+8   Foundation                    	0x000000018d564804 __NSThread__start__ + 732 (NSThread.m:991)
+9   libsystem_pthread.dylib       	0x0000000218f97344 _pthread_start + 136 (pthread.c:931)
+10  libsystem_pthread.dylib       	0x0000000218f94ab8 thread_start + 8 (:-1)
+
+Thread 17 name:
+Thread 17:
+0   libsystem_kernel.dylib        	0x00000001dfa99438 __psynch_cvwait + 8 (:-1)
+1   libsystem_pthread.dylib       	0x0000000218f95e50 _pthread_cond_wait + 984 (pthread_cond.c:862)
+2   libc++.1.dylib                	0x000000019f3792c4 std::__1::condition_variable::wait(std::__1::unique_lock<std::__1::mutex>&) + 32 (condition_variable.cpp:30)
+3   hermes                        	0x0000000103a90df8 void std::__1::condition_variable::wait<hermes::vm::HadesGC::Executor::worker()::'lambda'()>(std::__1::unique_lock<std::__1::mutex>&, hermes::vm::HadesGC::Executor::worker()::'lambda'()) + 28 (__mutex_base:400)
+4   hermes                        	0x0000000103a90df8 hermes::vm::HadesGC::Executor::worker() + 116 (HadesGC.cpp:1062)
+5   hermes                        	0x0000000103a90d60 hermes::vm::HadesGC::Executor::Executor()::'lambda'()::operator()() const + 4 (HadesGC.cpp:1033)
+6   hermes                        	0x0000000103a90d60 decltype(std::declval<hermes::vm::HadesGC::Executor::Executor()::'lambda'()>()()) std::__1::__invoke[abi:v160006]<hermes::vm::HadesGC::Executor::Executor()::'lambda'()>(hermes::vm::HadesGC::Executo... + 4 (invoke.h:394)
+7   hermes                        	0x0000000103a90d60 void std::__1::__thread_execute[abi:v160006]<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct>>, hermes::vm::HadesGC::Executor::Executor()::'lambda... + 4 (thread:288)
+8   hermes                        	0x0000000103a90d60 void* std::__1::__thread_proxy[abi:v160006]<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct>>, hermes::vm::HadesGC::Executor::Exec... + 44 (thread:299)
+9   libsystem_pthread.dylib       	0x0000000218f97344 _pthread_start + 136 (pthread.c:931)
+10  libsystem_pthread.dylib       	0x0000000218f94ab8 thread_start + 8 (:-1)
+
+Thread 18 name:
+Thread 18:
+0   libsystem_kernel.dylib        	0x00000001dfa99438 __psynch_cvwait + 8 (:-1)
+1   libsystem_pthread.dylib       	0x0000000218f95e50 _pthread_cond_wait + 984 (pthread_cond.c:862)
+2   libc++.1.dylib                	0x000000019f3792c4 std::__1::condition_variable::wait(std::__1::unique_lock<std::__1::mutex>&) + 32 (condition_variable.cpp:30)
+3   hermes                        	0x0000000103a90df8 void std::__1::condition_variable::wait<hermes::vm::HadesGC::Executor::worker()::'lambda'()>(std::__1::unique_lock<std::__1::mutex>&, hermes::vm::HadesGC::Executor::worker()::'lambda'()) + 28 (__mutex_base:400)
+4   hermes                        	0x0000000103a90df8 hermes::vm::HadesGC::Executor::worker() + 116 (HadesGC.cpp:1062)
+5   hermes                        	0x0000000103a90d60 hermes::vm::HadesGC::Executor::Executor()::'lambda'()::operator()() const + 4 (HadesGC.cpp:1033)
+6   hermes                        	0x0000000103a90d60 decltype(std::declval<hermes::vm::HadesGC::Executor::Executor()::'lambda'()>()()) std::__1::__invoke[abi:v160006]<hermes::vm::HadesGC::Executor::Executor()::'lambda'()>(hermes::vm::HadesGC::Executo... + 4 (invoke.h:394)
+7   hermes                        	0x0000000103a90d60 void std::__1::__thread_execute[abi:v160006]<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct>>, hermes::vm::HadesGC::Executor::Executor()::'lambda... + 4 (thread:288)
+8   hermes                        	0x0000000103a90d60 void* std::__1::__thread_proxy[abi:v160006]<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct>>, hermes::vm::HadesGC::Executor::Exec... + 44 (thread:299)
+9   libsystem_pthread.dylib       	0x0000000218f97344 _pthread_start + 136 (pthread.c:931)
+10  libsystem_pthread.dylib       	0x0000000218f94ab8 thread_start + 8 (:-1)
+
+
+Thread 4 crashed with ARM Thread State (64-bit):
+    x0: 0x0000000000000000   x1: 0x0000000000000000   x2: 0x0000000000000000   x3: 0x0000000000000000
+    x4: 0x0000000218ec9fdb   x5: 0x000000016d0526d0   x6: 0x000000000000006e   x7: 0xd8de64bc826947ee
+    x8: 0x4b89116626604ec9   x9: 0x4b8911674b657ec9  x10: 0x0000000000000051  x11: 0x000000000000000b
+   x12: 0x000000000000000b  x13: 0x000000018ed30494  x14: 0x0000000000000001  x15: 0xffffffffb00007ff
+   x16: 0x0000000000000148  x17: 0x000000016d053000  x18: 0x0000000000000000  x19: 0x0000000000000006
+   x20: 0x0000000000001503  x21: 0x000000016d0530e0  x22: 0x434c4e47432b2b00  x23: 0x00000001606267c0
+   x24: 0x0000000000000001  x25: 0x0000000160624f60  x26: 0x0000000160d16471  x27: 0x0000000160439c80
+   x28: 0x0000000160d15d81   fp: 0x000000016d052640   lr: 0x0000000218f9bc60
+    sp: 0x000000016d052620   pc: 0x00000001dfa9e1dc cpsr: 0x40001000
+   esr: 0x56000080  Address size fault
+
+
+Binary Images:
+        0x102fd8000 -         0x1035bffff HairNow arm64  <1d9b9cc4bc0d3cd4bb7a22aa2319dbc9> /var/containers/Bundle/Application/7D1C319D-2595-4C4D-A3AF-1E5739D50288/HairNow.app/HairNow
+        0x1039c4000 -         0x103bbffff hermes arm64  <a7f8ae9cd80334578ea5be3293d01b81> /private/var/containers/Bundle/Application/7D1C319D-2595-4C4D-A3AF-1E5739D50288/HairNow.app/Frameworks/hermes.framework/hermes
+        0x1046c0000 -         0x1046cbfff libobjc-trampolines.dylib arm64e  <9136d8ba22ff3f129caddfc4c6dc51de> /private/preboot/Cryptexes/OS/usr/lib/libobjc-trampolines.dylib
+        0x18bdf8000 -         0x18be49bb3 libobjc.A.dylib arm64e  <ed7c5fc7ddc734249c44db56f51b8be2> /usr/lib/libobjc.A.dylib
+        0x18d4ef000 -         0x18e162ddf Foundation arm64e  <34de055d8683380a9198c3347211d13d> /System/Library/Frameworks/Foundation.framework/Foundation
+        0x18e875000 -         0x18edf1fff CoreFoundation arm64e  <7821f73c378b3a10be90ef526b7dba93> /System/Library/Frameworks/CoreFoundation.framework/CoreFoundation
+        0x191164000 -         0x1930a5b5f UIKitCore arm64e  <96636f64106f30c8a78082dcebb0f443> /System/Library/PrivateFrameworks/UIKitCore.framework/UIKitCore
+        0x1967ff000 -         0x196844b1f libdispatch.dylib arm64e  <395da84f715d334e8d41a16cd93fc83c> /usr/lib/system/libdispatch.dylib
+        0x196845000 -         0x1968c48ef libsystem_c.dylib arm64e  <93f93d7c245f3395822dec61ffae79cf> /usr/lib/system/libsystem_c.dylib
+        0x19f090000 -         0x19f0cffef libsystem_malloc.dylib arm64e  <b65544323bbe3ac9870d779dca3f0cb4> /usr/lib/system/libsystem_malloc.dylib
+        0x19f358000 -         0x19f3e7ff7 libc++.1.dylib arm64e  <d67033dd24503cd8b76caac221a7fb80> /usr/lib/libc++.1.dylib
+        0x1b571d000 -         0x1b57b7857 dyld arm64e  <86d5253d4fd136f3b4ab25982c90cbf4> /usr/lib/dyld
+        0x1dba64000 -         0x1dba6cc7f GraphicsServices arm64e  <5ba62c226d3731999dfd0e0f7abebfa9> /System/Library/PrivateFrameworks/GraphicsServices.framework/GraphicsServices
+        0x1dfa93000 -         0x1dfaccebf libsystem_kernel.dylib arm64e  <9e195be11733345ea9bf50d0d7059647> /usr/lib/system/libsystem_kernel.dylib
+        0x218eaf000 -         0x218eccfff libc++abi.dylib arm64e  <a360ea66d985389394b96bba7bd8a6df> /usr/lib/libc++abi.dylib
+        0x218f94000 -         0x218fa03f3 libsystem_pthread.dylib arm64e  <b37430d8e3af33e481e1faed9ee26e8a> /usr/lib/system/libsystem_pthread.dylib
+
+EOF

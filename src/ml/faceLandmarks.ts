@@ -1,12 +1,37 @@
-import * as faceLandmarksDetection from '@tensorflow-models/face-landmarks-detection';
-import '@tensorflow/tfjs-core';
-import '@tensorflow/tfjs-backend-webgl';
-
 /**
  * Face Landmarks Model
  * Uses MediaPipe FaceMesh to detect facial landmarks
  * and compute head pose for overlay positioning
+ *
+ * NOTE: Lazy-loads TensorFlow to avoid conflicts with Reanimated on mobile
  */
+
+// Lazy-load TensorFlow modules to avoid conflicts with Reanimated
+let faceLandmarksDetection: any = null;
+
+async function loadTensorFlowModules() {
+  if (faceLandmarksDetection) return faceLandmarksDetection;
+
+  try {
+    // Only import on web platform
+    const Platform = require('react-native').Platform;
+    if (Platform.OS !== 'web') {
+      console.log('[FaceLandmarks] Skipping TensorFlow load on mobile platform');
+      return null;
+    }
+
+    // Dynamically import TensorFlow modules (web only)
+    await import('@tensorflow/tfjs-core');
+    await import('@tensorflow/tfjs-backend-webgl');
+    faceLandmarksDetection = await import('@tensorflow-models/face-landmarks-detection');
+
+    console.log('[FaceLandmarks] TensorFlow modules loaded');
+    return faceLandmarksDetection;
+  } catch (error) {
+    console.error('[FaceLandmarks] Failed to load TensorFlow:', error);
+    return null;
+  }
+}
 
 export interface Landmark {
   x: number;
@@ -37,14 +62,21 @@ export class FaceLandmarksModel {
   private readonly FOREHEAD = 10;
 
   /**
-   * Load the face landmarks model
+   * Load the face landmarks model (web only)
    */
   async load(): Promise<boolean> {
     try {
       console.log('[FaceLandmarks] Loading MediaPipe FaceMesh...');
 
-      this.model = await faceLandmarksDetection.createDetector(
-        faceLandmarksDetection.SupportedModels.MediaPipeFaceMesh,
+      // Lazy-load TensorFlow modules
+      const detection = await loadTensorFlowModules();
+      if (!detection) {
+        console.log('[FaceLandmarks] TensorFlow not available on this platform');
+        return false;
+      }
+
+      this.model = await detection.createDetector(
+        detection.SupportedModels.MediaPipeFaceMesh,
         {
           runtime: 'mediapipe',
           solutionPath: 'https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh',

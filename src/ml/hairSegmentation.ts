@@ -19,20 +19,30 @@ export class HairSegmentationModel {
    */
   async load(): Promise<boolean> {
     try {
-      console.log('[HairSeg] Loading hair segmentation with MediaPipe support...');
+      console.log('[HairSeg] Loading hair segmentation...');
 
-      // Try to load MediaPipe for enhanced detection
-      try {
-        const loaded = await this.faceLandmarksModel.load();
-        if (loaded) {
-          console.log('[HairSeg] MediaPipe face landmarks loaded successfully');
-          this.useMediaPipe = true;
-        } else {
-          console.log('[HairSeg] MediaPipe not available, using color-based detection only');
+      // Disable MediaPipe on mobile to avoid Reanimated conflicts
+      // Only enable on web platform
+      const Platform = require('react-native').Platform;
+
+      if (Platform.OS === 'web') {
+        // Try to load MediaPipe for enhanced detection (web only)
+        try {
+          const loaded = await this.faceLandmarksModel.load();
+          if (loaded) {
+            console.log('[HairSeg] MediaPipe face landmarks loaded successfully (web)');
+            this.useMediaPipe = true;
+          } else {
+            console.log('[HairSeg] MediaPipe not available, using color-based detection');
+            this.useMediaPipe = false;
+          }
+        } catch (error) {
+          console.log('[HairSeg] MediaPipe load failed, using color-based detection:', error);
           this.useMediaPipe = false;
         }
-      } catch (error) {
-        console.log('[HairSeg] MediaPipe load failed, falling back to color-based detection:', error);
+      } else {
+        // Mobile: disable MediaPipe to avoid conflicts with Reanimated
+        console.log('[HairSeg] Mobile platform detected, using color-based detection only');
         this.useMediaPipe = false;
       }
 
@@ -40,6 +50,7 @@ export class HairSegmentationModel {
       return true;
     } catch (error) {
       console.error('[HairSeg] Load error:', error);
+      this.isReady = true; // Still mark as ready for basic functionality
       return false;
     }
   }
